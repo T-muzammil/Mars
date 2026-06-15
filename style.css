@@ -1,0 +1,144 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Inter, sans-serif;
+  color: white;
+}
+
+body {
+  background: #05070D;
+  overflow-x: hidden;
+}
+
+/* STAR CANVAS */
+#bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: -1;
+}
+
+/* HEADER */
+.header {
+  position: fixed;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 30px;
+  padding: 12px 24px;
+  border-radius: 999px;
+  backdrop-filter: blur(20px);
+  background: rgba(255,255,255,0.05);
+  z-index: 10;
+}
+
+/* PILL */
+.pill {
+  font-size: 12px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(255,255,255,0.08);
+  display: inline-block;
+  margin-bottom: 20px;
+}
+
+/* SECTIONS */
+.section {
+  min-height: 100vh;
+  padding: 140px 10%;
+  text-align: center;
+}
+
+/* HERO */
+.hero {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  text-align: left;
+}
+
+.hero-left h1 {
+  font-size: 120px;
+}
+
+.hero-left h2 {
+  font-size: 28px;
+  opacity: 0.8;
+}
+
+.hero-right {
+  width: 50%;
+  height: 500px;
+}
+
+/* BUTTON */
+.btn {
+  margin-top: 20px;
+  padding: 14px 28px;
+  border-radius: 999px;
+  border: none;
+  background: rgba(255,255,255,0.08);
+  backdrop-filter: blur(20px);
+  cursor: pointer;
+}
+
+/* FACTS */
+.facts {
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+  margin: 40px 0;
+}
+
+/* GRID */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  margin-top: 40px;
+}
+
+/* CARD */
+.card {
+  padding: 20px;
+  border-radius: 16px;
+  background: rgba(255,255,255,0.06);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255,255,255,0.08);
+}
+
+/* LARGE CARD */
+.large {
+  max-width: 600px;
+  margin: auto;
+}
+
+/* TITLE */
+.title {
+  font-size: 64px;
+  margin-bottom: 20px;
+}
+
+/* DESC */
+.desc {
+  max-width: 650px;
+  margin: auto;
+  opacity: 0.8;
+}
+
+/* STEPS */
+.steps {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+/* FOOTER */
+footer {
+  text-align: center;
+  padding: 60px;
+  opacity: 0.5;
+}

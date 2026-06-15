@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Archivo:wght@300;400;500;600&display=swap" rel="stylesheet">
+<script src="./image-slot.js"></script>
+<style>
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{margin:0;background:#080606;color:#f4efe9;font-family:'Archivo',sans-serif;overflow-x:hidden;-webkit-font-smoothing:antialiased;}
+  ::selection{background:rgba(226,112,58,0.35);color:#fff;}
+  a{color:inherit;}
+  @keyframes orbit{from{transform:rotate(0deg);}to{transform:rotate(360deg);}}
+  @keyframes orbitr{from{transform:rotate(360deg);}to{transform:rotate(0deg);}}
+  @keyframes floaty{0%,100%{transform:translateY(0);}50%{transform:translateY(-22px);}}
+  @keyframes pulseGlow{0%,100%{opacity:0.55;}50%{opacity:0.9;}}
+  image-slot{display:block;border-radius:inherit;}
+</style>
+</helmet>
+
+<div id="mars-root" style="position:relative;width:100%;min-height:100vh;">
+
+  <!-- fixed atmosphere layers -->
+  <canvas id="mars-stars" style="position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;"></canvas>
+  <div style="position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(120% 80% at 78% 18%, rgba(226,112,58,0.18) 0%, rgba(160,60,30,0.06) 30%, rgba(8,6,6,0) 60%), radial-gradient(90% 70% at 10% 95%, rgba(120,46,30,0.14) 0%, rgba(8,6,6,0) 55%);"></div>
+  <div style="position:fixed;inset:0;z-index:0;pointer-events:none;background:linear-gradient(180deg, rgba(8,6,6,0.0) 0%, rgba(8,6,6,0.0) 70%, rgba(8,6,6,0.55) 100%);"></div>
+
+  <!-- ===== NAV PILL ===== -->
+  <div id="site-logo" style="position:fixed;top:40px;left:0;right:0;z-index:51;pointer-events:none;transition:opacity .5s ease;padding:0 40px;">
+    <div style="max-width:1280px;margin:0 auto;">
+      <a href="#hero" style="pointer-events:auto;display:inline-flex;align-items:center;text-decoration:none;font-family:'Impact','Haettenschweiler','Arial Narrow Bold',sans-serif;font-size:22px;font-weight:400;letter-spacing:0.05em;text-transform:uppercase;color:#f4efe9;margin-left:-24px;padding:10px 24px;border-radius:999px;background:rgba(22,16,14,0.55);border:1px solid rgba(255,255,255,0.1);backdrop-filter:blur(22px) saturate(150%);-webkit-backdrop-filter:blur(22px) saturate(150%);">Mission Mars</a>
+    </div>
+  </div>
+  <header style="position:fixed;top:40px;left:50%;transform:translateX(-50%);z-index:50;width:max-content;max-width:calc(100vw - 32px);">
+    <nav style="display:flex;align-items:center;gap:8px;padding:9px 9px;border-radius:999px;background:rgba(22,16,14,0.55);border:1px solid rgba(255,255,255,0.1);backdrop-filter:blur(22px) saturate(150%);-webkit-backdrop-filter:blur(22px) saturate(150%);">
+      <div style="display:flex;align-items:center;gap:2px;">
+        <a href="#mission" style="text-decoration:none;font-size:12.5px;letter-spacing:0.04em;color:rgba(244,239,233,0.66);padding:9px 13px;border-radius:999px;" style-hover="color:#fff;background:rgba(255,255,255,0.06);">Mission</a>
+        <a href="#why" style="text-decoration:none;font-size:12.5px;letter-spacing:0.04em;color:rgba(244,239,233,0.66);padding:9px 13px;border-radius:999px;" style-hover="color:#fff;background:rgba(255,255,255,0.06);">Why Mars</a>
+        <a href="#starship" style="text-decoration:none;font-size:12.5px;letter-spacing:0.04em;color:rgba(244,239,233,0.66);padding:9px 13px;border-radius:999px;" style-hover="color:#fff;background:rgba(255,255,255,0.06);">Starship</a>
+        <a href="#journey" style="text-decoration:none;font-size:12.5px;letter-spacing:0.04em;color:rgba(244,239,233,0.66);padding:9px 13px;border-radius:999px;" style-hover="color:#fff;background:rgba(255,255,255,0.06);">Journey</a>
+        <a href="#colony" style="text-decoration:none;font-size:12.5px;letter-spacing:0.04em;color:rgba(244,239,233,0.66);padding:9px 13px;border-radius:999px;" style-hover="color:#fff;background:rgba(255,255,255,0.06);">Colony</a>
+        <a href="#faq" style="text-decoration:none;font-size:12.5px;letter-spacing:0.04em;color:rgba(244,239,233,0.66);padding:9px 13px;border-radius:999px;" style-hover="color:#fff;background:rgba(255,255,255,0.06);">FAQ</a>
+      </div>
+      <a href="#join" style="text-decoration:none;font-size:12.5px;letter-spacing:0.06em;color:#ffe2d2;padding:10px 18px;border-radius:999px;background:rgba(226,112,58,0.2);border:1px solid rgba(226,112,58,0.42);white-space:nowrap;" style-hover="background:rgba(226,112,58,0.34);">Begin</a>
+    </nav>
+  </header>
+
+  <!-- ===== HERO ===== -->
+  <section id="hero" data-screen-label="Hero" style="position:relative;z-index:1;min-height:100vh;display:flex;align-items:center;padding:140px 40px 80px;overflow:hidden;">
+    <video autoplay muted loop playsinline src="https://res.cloudinary.com/dsmnlbffn/video/upload/v1781533412/856359-hd_1920_1080_30fps_lyl2zr.mp4" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;pointer-events:none;"></video>
+    <div style="position:absolute;inset:0;z-index:1;background:rgba(8,6,6,0.5);pointer-events:none;"></div>
+    <div style="max-width:1280px;margin:0 auto;width:100%;display:block;position:relative;z-index:2;">
+      <!-- left text -->
+      <div style="max-width:640px;text-align:left;">
+        <h1 data-reveal data-delay="80" style="font-family:'Space Grotesk',sans-serif;font-weight:500;font-size:clamp(80px,14vw,220px);line-height:0.84;letter-spacing:-0.02em;margin:0 0 0 -0.04em;color:#ffffff;">MARS</h1>
+        <p data-reveal data-delay="160" style="font-family:'Space Grotesk',sans-serif;font-weight:400;font-size:clamp(20px,2.4vw,30px);letter-spacing:0.01em;color:#f4efe9;margin:18px 0 0;">The Next Home For Humanity</p>
+        <p data-reveal data-delay="220" style="font-size:clamp(15px,1.5vw,17px);line-height:1.7;color:rgba(244,239,233,0.6);max-width:480px;margin:20px 0 0;">A new era of exploration begins beyond Earth — the technology, vision, and ambition driving humanity toward a permanent future on Mars.</p>
+        <div data-reveal data-delay="300" style="display:flex;flex-wrap:wrap;gap:14px;margin-top:38px;">
+          <a href="#mission" style="display:inline-flex;align-items:center;gap:12px;padding:17px 32px;border-radius:999px;background:rgba(226,112,58,0.22);border:1px solid rgba(226,112,58,0.5);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);text-decoration:none;color:#ffe7da;font-size:13.5px;letter-spacing:0.12em;text-transform:uppercase;box-shadow:0 14px 44px rgba(226,112,58,0.18);" style-hover="background:rgba(226,112,58,0.36);transform:translateY(-2px);">Begin The Mission <span style="font-size:16px;">→</span></a>
+        </div>
+      </div>
+    </div>
+    <div style="position:absolute;bottom:34px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;color:rgba(244,239,233,0.4);font-size:11px;letter-spacing:0.3em;text-transform:uppercase;z-index:2;">Scroll<span style="width:1px;height:34px;background:linear-gradient(180deg,rgba(244,239,233,0.5),transparent);"></span></div>
+  </section>
+
+  <!-- ===== MISSION ===== -->
+  <section id="mission" data-screen-label="Mission" style="position:relative;z-index:1;padding:90px 40px;text-align:center;overflow:hidden;">
+    <video autoplay muted loop playsinline src="https://res.cloudinary.com/dsmnlbffn/video/upload/v1781517421/856857-uhd_4096_2160_30fps_fcbpmw.mp4" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;pointer-events:none;"></video>
+    <div style="position:relative;z-index:2;">
+    <div style="max-width:760px;margin:0 auto;">
+      <div data-reveal style="font-family:'Space Grotesk',sans-serif;font-size:14px;font-weight:600;letter-spacing:0.18em;text-transform:uppercase;color:#e8845a;">Mission</div>
+      <h2 data-reveal data-delay="80" style="font-family:'Space Grotesk',sans-serif;font-weight:500;font-size:clamp(40px,6vw,82px);line-height:1.02;letter-spacing:-0.02em;margin:24px 0 0;color:#f7f2ec;">Making Humanity Multiplanetary</h2>
+      <p data-reveal data-delay="150" style="font-size:clamp(15px,1.5vw,17px);line-height:1.75;color:rgba(244,239,233,0.6);max-width:650px;margin:26px auto 0;">Humanity has always advanced by reaching beyond the horizon. Mars represents the next great frontier — where innovation, science, and determination converge to create a future that extends beyond a single planet.</p>
+    </div>
+    <div data-reveal data-delay="120" style="display:flex;flex-wrap:wrap;justify-content:center;max-width:920px;margin:64px auto 0;border:1px solid rgba(255,255,255,0.09);border-radius:26px;background:rgba(255,255,255,0.035);backdrop-filter:blur(22px) saturate(140%);-webkit-backdrop-filter:blur(22px) saturate(140%);overflow:hidden;">
+      <div style="flex:1;min-width:220px;padding:42px 26px;text-align:center;">
+        <div style="font-family:'Space Grotesk',sans-serif;font-weight:500;font-size:clamp(30px,3.6vw,46px);letter-spacing:-0.01em;color:#f7f2ec;">225M <span style="font-size:0.5em;color:rgba(244,239,233,0.5);font-weight:400;">KM</span></div>
+        <div style="font-size:12.5px;letter-spacing:0.08em;text-transform:uppercase;color:rgba(244,239,233,0.5);margin-top:12px;">Avg. distance Earth → Mars</div>
+      </div>
+      <div style="width:1px;align-self:stretch;background:linear-gradient(180deg,transparent,rgba(255,255,255,0.12),transparent);"></div>
+      <div style="flex:1;min-width:220px;padding:42px 26px;text-align:center;">
+        <div style="font-family:'Space Grotesk',sans-serif;font-weight:500;font-size:clamp(30px,3.6vw,46px);letter-spacing:-0.01em;color:#f7f2ec;">24.6 <span style="font-size:0.5em;color:rgba(244,239,233,0.5);font-weight:400;">HRS</span></div>
+        <div style="font-size:12.5px;letter-spacing:0.08em;text-transform:uppercase;color:rgba(244,239,233,0.5);margin-top:12px;">Length of a Martian day</div>
+      </div>
+      <div style="width:1px;align-self:stretch;background:linear-gradient(180deg,transparent,rgba(255,255,255,0.12),transparent);"></div>
+      <div style="flex:1;min-width:220px;padding:42px 26px;text-align:center;">
+        <div style="font-family:'Space Grotesk',sans-serif;font-weight:500;font-size:clamp(30px,3.6vw,46px);letter-spacing:-0.01em;color:#f7f2ec;">687 <span style="font-size:0.5em;color:rgba(244,239,233,0.5);font-weight:400;">DAYS</span></div>
+        <div style="font-size:12.5px;letter-spacing:0.08em;text-transform:uppercase;color:rgba(244,239,233,0.5);margin-top:12px;">Length of a Martian year</div>
+      </div>
+    </div>
+    <div data-reveal data-delay="180" style="margin-top:46px;">
+      <a href="#why" style="display:inline-flex;align-items:center;gap:11px;padding:16px 30px;border-radius:999px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.15);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);text-decoration:none;color:#f4efe9;font-size:13px;letter-spacing:0.12em;text-transform:uppercase;" style-hover="background:rgba(226,112,58,0.16);border-color:rgba(226,112,58,0.5);">Explore Mission <span style="font-size:15px;">→</span></a>
+    </div>
+    </div>
+  </section>
+
+  <!-- ===== WHY MARS ===== -->
+  <section id="why" data-screen-label="Why Mars" style="position:relative;z-index:1;padding:90px 40px;text-align:center;">
+    <div style="max-width:720px;margin:0 auto;">
+      <div data-reveal style="font-family:'Space Grotesk',sans-serif;font-size:14px;font-weight:600;letter-spacing:0.18em;text-transform:uppercase;color:#e8845a;">Why Mars</div>
+      <h2 data-reveal data-delay="80" style="font-family:'Space Grotesk',sans-serif;font-weight:500;font-size:clamp(38px,5.4vw,76px);line-height:1.04;letter-spacing:-0.02em;margin:24px 0 0;color:#f7f2ec;">The Closest World With The Greatest Potential</h2>
+      <p data-reveal data-delay="150" style="font-size:clamp(15px,1.5vw,17px);line-height:1.75;color:rgba(244,239,233,0.6);max-width:650px;margin:24px auto 0;">Mars offers the best opportunity for a sustainable human presence beyond Earth — accessible resources, a familiar day-night cycle, and immense scientific value.</p>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:20px;max-width:1080px;margin:64px auto 0;text-align:left;">
+      <div data-reveal style="padding:32px 30px;border-radius:22px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.09);backdrop-filter:blur(22px) saturate(140%);-webkit-backdrop-filter:blur(22px) saturate(140%);" style-hover="border-color:rgba(226,112,58,0.4);transform:translateY(-4px);">
+        <div style="font-family:'Space Grotesk',sans-serif;font-size:13px;letter-spacing:0.2em;color:#e8754a;">01</div>
+        <h3 style="font-family:'Space Grotesk',sans-serif;font-weight:500;font-size:22px;margin:14px 0 0;color:#f7f2ec;">Sustainable Resources</h3>
+        <p style="font-size:14.5px;line-height:1.65;color:rgba(244,239,233,0.58);margin:12px 0 0;">Water ice beneath the surface can provide drinking water, oxygen production, and fuel generation for future missions.</p>
+      </div>
+      <div data-reveal data-delay="90" style="padding:32px 30px;border-radius:22px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.09);backdrop-filter:blur(22px) saturate(140%);-webkit-backdrop-filter:blur(22px) saturate(140%);" style-hover="border-color:rgba(226,112,58,0.4);transform:translateY(-4px);">
+        <div style="font-family:'Space Grotesk',sans-serif;font-size:13px;letter-spacing:0.2em;color:#e8754a;">02</div>
+        <h3 style="font-family:'Space Grotesk',sans-serif;font-weight:500;font-size:22px;margin:14px 0 0;color:#f7f2ec;">Scientific Discovery</h3>
+        <p style="font-size:14.5px;line-height:1.65;color:rgba(244,239,233,0.58);margin:12px 0 0;">Studying Mars helps answer fundamental questions about planetary evolution and the possibility of life beyond Earth.</p>
+      </div>
+      <div data-reveal data-delay="180" style="padding:32px 30px;border-radius:22px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.09);backdrop-filter:blur(22px) saturate(140%);-webkit-backdrop-filter:blur(22px) saturate(140%);" style-hover="border-color:rgba(226,112,58,0.4);transform:translateY(-4px);">
+        <div style="font-family:'Space Grotesk',sans-serif;font-size:13px;letter-spacing:0.2em;color:#e8754a;">03</div>
+        <h3 style="font-family:'Space Grotesk',sans-serif;font-weight:500;font-size:22px;margin:14px 0 0;color:#f7f2ec;">Long-Term Survival</h3>
+        <p style="font-size:14.5px;line-height:1.65;color:rgba(244,239,233,0.58);margin:12px 0 0;">A second home for humanity increases resilience and expands the future of civilization.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FACTS ===== -->
+  <section id="facts" data-screen-label="Facts" style="position:relative;z-index:1;padding:80px 40px;text-align:center;">
+    <div data-reveal style="position:relative;max-width:1600px;margin:0 auto;border-radius:28px;overflow:hidden;height:clamp(480px,70vh,720px);border:1px solid rgba(255,255,255,0.09);box-shadow:0 30px 80px rgba(0,0,0,0.5);">
+      <video autoplay muted loop playsinline src="https://res.cloudinary.com/dsmnlbffn/video/upload/v1781534544/9686535-hd_1920_1080_30fps_hqhrbx.mp4" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;"></video>
+      <div style="position:absolute;top:50%;right:32px;transform:translateY(-50%);width:min(520px,calc(100% - 64px));display:flex;flex-direction:column;align-items:flex-end;text-align:right;padding:28px 34px;border-radius:22px;background:rgba(8,6,6,0.4);border:1px solid rgba(255,255,255,0.1);backdrop-filter:blur(22px) saturate(140%);-webkit-backdrop-filter:blur(22px) saturate(140%);box-shadow:0 20px 60px rgba(0,0,0,0.4);">
+        <div style="font-family:'Space Grotesk',sans-serif;font-size:14px;font-weight:600;letter-spacing:0.18em;text-transform:uppercase;color:#e8845a;">Facts</div>
+        <h2 style="width:100%;font-family:'Space Grotesk',sans-serif;font-weight:500;font-size:clamp(30px,4vw,56px);line-height:1.04;letter-spacing:-0.02em;margin:20px 0 0;color:#f7f2ec;">Understanding The Red Planet</h2>
+        <p style="width:100%;font-size:clamp(14px,1.3vw,16px);line-height:1.7;color:rgba(244,239,233,0.6);margin:18px 0 0;">Despite its harsh environment, Mars holds characteristics that make exploration and settlement increasingly achievable.</p>
+      </div>
+    </div>
+    <div id="facts-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px;max-width:1080px;margin:52px auto 0;text-align:left;"></div>
+  </section>
+
+  <!-- ===== STARSHIP ===== -->
+  <section id="starship" data-screen-label="Starship" style="position:relative;z-index:1;padding:90px 40px;">
+    <div style="max-width:740px;margin:0 auto;text-align:center;">
+      <div data-reveal style="font-family:'Space Grotesk',sans-serif;font-size:14px;font-weight:600;letter-spacing:0.18em;text-transform:uppercase;color:#e8845a;">Starship</div>
+      <h2 data-reveal data-delay="80" style="font-family:'Space Grotesk',sans-serif;font-weight:500;font-size:clamp(38px,5.4vw,76px);line-height:1.04;letter-spacing:-0.02em;margin:24px 0 0;color:#f7f2ec;">Built For Interplanetary Travel</h2>
+      <p data-reveal data-delay="150" style="font-size:clamp(15px,1.5vw,17px);line-height:1.75;color:rgba(244,239,233,0.6);max-width:650px;margin:24px auto 0;">Designed for full reusability and deep-space operations — the transportation system intended to carry people, cargo, and infrastructure between worlds.</p>
+    </div>
+    <!-- video with glass stats overlay -->
+    <div data-reveal style="position:relative;max-width:1080px;margin:64px auto 0;border-radius:24px;overflow:hidden;aspect-ratio:16/9;border:1px solid rgba(255,255,255,0.09);box-shadow:0 30px 80px rgba(0,0,0,0.5);">
+      <video id="starship-video" autoplay muted loop playsinline src="https://res.cloudinary.com/dsmnlbffn/video/upload/v1781532945/Untitled_-_June_15_2026_at_15.06.06_2_kwidi6.mp4" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.08);transition:transform 0.1s linear;"></video>
+      <!-- glass stats panel overlaid bottom of video -->
+      <div style="position:absolute;bottom:0;left:0;right:0;z-index:2;background:rgba(8,6,6,0.4);backdrop-filter:blur(22px) saturate(150%);-webkit-backdrop-filter:blur(22px) saturate(150%);border-top:1px solid rgba(255,255,255,0.1);display:grid;grid-template-columns:repeat(4,1fr);">
+        <div style="padding:24px 28px;border-right:1px solid rgba(255,255,255,0.08);text-align:center;">
+          <div style="font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:rgba(244,239,233,0.5);margin-bottom:8px;">Height</div>
+          <div style="font-family:'Space Grotesk',sans-serif;font-size:clamp(20px,2vw,30px);font-weight:500;color:#f7f2ec;">121 m</div>
+        </div>
+        <div style="padding:24px 28px;border-right:1px solid rgba(255,255,255,0.08);text-align:center;">
+          <div style="font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:rgba(244,239,233,0.5);margin-bottom:8px;">Payload</div>
+          <div style="font-family:'Space Grotesk',sans-serif;font-size:clamp(20px,2vw,30px);font-weight:500;color:#f7f2ec;">150+ T</div>
+        </div>
+        <div style="padding:24px 28px;border-right:1px solid rgba(255,255,255,0.08);text-align:center;">
+          <div style="font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:rgba(244,239,233,0.5);margin-bottom:8px;">Crew</div>
+          <div style="font-family:'Space Grotesk',sans-serif;font-size:clamp(20px,2vw,30px);font-weight:500;color:#f7f2ec;">100</div>
+        </div>
+        <div style="padding:24px 28px;text-align:center;">
+          <div style="font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:rgba(244,239,233,0.5);margin-bottom:8px;">Design</div>
+          <div style="font-family:'Space Grotesk',sans-serif;font-size:clamp(15px,1.5vw,22px);font-weight:500;color:#f7f2ec;">Reusable</div>
+        </div>
+      </div>
+    </div>
+    <p data-reveal data-delay="200" style="font-family:'Space Grotesk',sans-serif;font-weight:400;font-size:clamp(16px,1.6vw,20px);line-height:1.4;color:#e8a986;max-width:1080px;margin:24px auto 0;text-align:center;padding:0 20px;">"A transportation system capable of connecting planets."</p>
+  </section>
+
+  <!-- ===== JOURNEY ===== -->
+  <section id="journey" data-screen-label="Journey" style="position:relative;z-index:1;padding:90px 40px;text-align:center;overflow:hidden;">
+    <video autoplay muted loop playsinline src="https://res.cloudinary.com/dsmnlbffn/video/upload/v1781535835/19145265-uhd_2560_1440_24fps_jrseng.mp4" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;pointer-events:none;"></video>
+    <div style="position:absolute;inset:0;z-index:1;background:rgba(8,6,6,0.55);pointer-events:none;"></div>
+    <div style="position:relative;z-index:2;">
+    <div style="max-width:760px;margin:0 auto;">
+      <div data-reveal style="font-family:'Space Grotesk',sans-serif;font-size:14px;font-weight:600;letter-spacing:0.18em;text-transform:uppercase;color:#e8845a;">Journey</div>
+      <h2 data-reveal data-delay="80" style="font-family:'Space Grotesk',sans-serif;font-weight:500;font-size:clamp(40px,6vw,82px);line-height:1.02;letter-spacing:-0.02em;margin:24px 0 0;color:#f7f2ec;">From Earth To Mars</h2>
+      <p data-reveal data-delay="150" style="font-size:clamp(15px,1.5vw,17px);line-height:1.75;color:rgba(244,239,233,0.6);max-width:650px;margin:26px auto 0;">Reaching Mars is a feat of timing and patience — a months-long crossing that can only begin when the two planets align, carrying crew and cargo across hundreds of millions of kilometers of open space.</p>
+    </div>
+    <div data-reveal data-delay="120" style="display:flex;flex-wrap:wrap;justify-content:center;max-width:920px;margin:64px auto 0;border:1px solid rgba(255,255,255,0.09);border-radius:26px;background:rgba(255,255,255,0.035);backdrop-filter:blur(22px) saturate(140%);-webkit-backdrop-filter:blur(22px) saturate(140%);overflow:hidden;">
+      <div style="flex:1;min-width:220px;padding:42px 26px;text-align:center;">
+        <div style="font-family:'Space Grotesk',sans-serif;font-weight:500;font-size:clamp(30px,3.6vw,46px);letter-spacing:-0.01em;color:#f7f2ec;">~7 <span style="font-size:0.5em;color:rgba(244,239,233,0.5);font-weight:400;">MONTHS</span></div>
+        <div style="font-size:12.5px;letter-spacing:0.08em;text-transform:uppercase;color:rgba(244,239,233,0.5);margin-top:12px;">Typical one-way transit</div>
+      </div>
+      <div style="width:1px;align-self:stretch;background:linear-gradient(180deg,transparent,rgba(255,255,255,0.12),transparent);"></div>
+      <div style="flex:1;min-width:220px;padding:42px 26px;text-align:center;">
+        <div style="font-family:'Space Grotesk',sans-serif;font-weight:500;font-size:clamp(30px,3.6vw,46px);letter-spacing:-0.01em;color:#f7f2ec;">26 <span style="font-size:0.5em;color:rgba(244,239,233,0.5);font-weight:400;">MONTHS</span></div>
+        <div style="font-size:12.5px;letter-spacing:0.08em;text-transform:uppercase;color:rgba(244,239,233,0.5);margin-top:12px;">Between launch windows</div>
+      </div>
+      <div style="width:1px;align-self:stretch;background:linear-gradient(180deg,transparent,rgba(255,255,255,0.12),transparent);"></div>
+      <div style="flex:1;min-width:220px;padding:42px 26px;text-align:center;">
+        <div style="font-family:'Space Grotesk',sans-serif;font-weight:500;font-size:clamp(30px,3.6vw,46px);letter-spacing:-0.01em;color:#f7f2ec;">~22 <span style="font-size:0.5em;color:rgba(244,239,233,0.5);font-weight:400;">MIN</span></div>
+        <div style="font-size:12.5px;letter-spacing:0.08em;text-transform:uppercase;color:rgba(244,239,233,0.5);margin-top:12px;">Max one-way signal delay</div>
+      </div>
+    </div>
+    <div data-reveal data-delay="180" style="margin-top:46px;">
+      <a href="#colony" style="display:inline-flex;align-items:center;gap:11px;padding:16px 30px;border-radius:999px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.15);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);text-decoration:none;color:#f4efe9;font-size:13px;letter-spacing:0.12em;text-transform:uppercase;" style-hover="background:rgba(226,112,58,0.16);border-color:rgba(226,112,58,0.5);">Explore The Colony <span style="font-size:15px;">→</span></a>
+    </div>
+    </div>
+  </section>
+
+  <!-- ===== COLONY ===== -->
+  <section id="colony" data-screen-label="Colony" style="position:relative;z-index:1;padding:80px 40px;text-align:center;">
+    <div data-reveal style="position:relative;max-width:1600px;margin:0 auto;border-radius:28px;overflow:hidden;height:clamp(480px,70vh,720px);border:1px solid rgba(255,255,255,0.09);box-shadow:0 30px 80px rgba(0,0,0,0.5);">
+      <video autoplay muted loop playsinline src="https://res.cloudinary.com/dsmnlbffn/video/upload/v1781529549/Martian_settlers_overlooking_Mar__202606151818_etmyuo.mp4" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;"></video>
+      <div style="position:absolute;top:32px;right:32px;width:min(520px,calc(100% - 64px));display:flex;flex-direction:column;align-items:flex-end;text-align:right;padding:28px 34px;border-radius:22px;background:rgba(8,6,6,0.4);border:1px solid rgba(255,255,255,0.1);backdrop-filter:blur(22px) saturate(140%);-webkit-backdrop-filter:blur(22px) saturate(140%);box-shadow:0 20px 60px rgba(0,0,0,0.4);">
+        <div style="font-family:'Space Grotesk',sans-serif;font-size:14px;font-weight:600;letter-spacing:0.18em;text-transform:uppercase;color:#e8845a;">Colony</div>
+        <h2 style="width:100%;font-family:'Space Grotesk',sans-serif;font-weight:500;font-size:clamp(30px,4vw,56px);line-height:1.04;letter-spacing:-0.02em;margin:20px 0 0;color:#f7f2ec;">A City Designed For The Future</h2>
+        <p style="width:100%;font-size:clamp(14px,1.3vw,16px);line-height:1.7;color:rgba(244,239,233,0.6);margin:18px 0 0;">The first settlement begins as connected habitats and evolves into a self-sustaining city powered by local resources.</p>
+      </div>
+    </div>
+    <div id="colony-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px;max-width:1080px;margin:60px auto 0;text-align:left;"></div>
+  </section>
+
+  <!-- ===== TIMELINE ===== -->
+  <section id="timeline" data-screen-label="Timeline" style="position:relative;z-index:1;padding:80px 40px;text-align:center;">
+    <div data-reveal style="position:relative;max-width:1600px;margin:0 auto;border-radius:28px;overflow:hidden;height:clamp(480px,70vh,720px);border:1px solid rgba(255,255,255,0.09);box-shadow:0 30px 80px rgba(0,0,0,0.5);">
+      <video autoplay muted loop playsinline src="https://res.cloudinary.com/dsmnlbffn/video/upload/v1781532685/8475049-hd_1920_1080_30fps_bl7i0g.mp4" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;"></video>
+      <div style="position:absolute;top:32px;left:32px;width:min(420px,calc(100% - 64px));display:flex;flex-direction:column;align-items:flex-start;text-align:left;padding:26px 30px;border-radius:22px;background:rgba(8,6,6,0.4);border:1px solid rgba(255,255,255,0.1);backdrop-filter:blur(22px) saturate(140%);-webkit-backdrop-filter:blur(22px) saturate(140%);box-shadow:0 20px 60px rgba(0,0,0,0.4);">
+        <div style="font-family:'Space Grotesk',sans-serif;font-size:14px;font-weight:600;letter-spacing:0.18em;text-transform:uppercase;color:#e8845a;">Timeline</div>
+        <h2 style="width:100%;font-family:'Space Grotesk',sans-serif;font-weight:500;font-size:clamp(30px,4vw,56px);line-height:1.04;letter-spacing:-0.02em;margin:20px 0 0;color:#f7f2ec;">The Road Ahead</h2>
+        <p style="width:100%;font-size:clamp(14px,1.3vw,16px);line-height:1.7;color:rgba(244,239,233,0.6);margin:18px 0 0;">Built through continuous technological progress and increasingly ambitious missions.</p>
+      </div>
+    </div>
+    <div id="timeline-list" style="position:relative;max-width:720px;margin:60px auto 0;"></div>
+  </section>
+
+  <!-- ===== FAQ ===== -->
+  <section id="faq" data-screen-label="FAQ" style="position:relative;z-index:1;padding:90px 40px;text-align:center;">
+    <div style="max-width:720px;margin:0 auto;">
+      <div data-reveal style="font-family:'Space Grotesk',sans-serif;font-size:14px;font-weight:600;letter-spacing:0.18em;text-transform:uppercase;color:#e8845a;">FAQ</div>
+      <h2 data-reveal data-delay="80" style="font-family:'Space Grotesk',sans-serif;font-weight:500;font-size:clamp(38px,5.4vw,76px);line-height:1.04;letter-spacing:-0.02em;margin:24px 0 0;color:#f7f2ec;">Questions Answered</h2>
+    </div>
+    <div id="faq-list" style="max-width:820px;margin:52px auto 0;text-align:left;display:flex;flex-direction:column;gap:14px;"></div>
+  </section>
+
+  <!-- ===== JOIN ===== -->
+  <section id="join" data-screen-label="Join The Future" style="position:relative;z-index:1;padding:100px 40px;text-align:center;">
+    <div data-reveal style="position:relative;max-width:920px;margin:0 auto;padding:80px 48px;border-radius:34px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.1);backdrop-filter:blur(26px) saturate(150%);-webkit-backdrop-filter:blur(26px) saturate(150%);overflow:hidden;">
+      <div style="position:absolute;inset:0;background:radial-gradient(80% 120% at 50% 0%, rgba(226,112,58,0.22), transparent 60%);pointer-events:none;"></div>
+      <div style="position:relative;">
+        <div style="font-family:'Space Grotesk',sans-serif;font-size:14px;font-weight:600;letter-spacing:0.18em;text-transform:uppercase;color:#e8845a;">Join The Future</div>
+        <h2 style="font-family:'Space Grotesk',sans-serif;font-weight:500;font-size:clamp(40px,6vw,86px);line-height:1.0;letter-spacing:-0.02em;margin:24px 0 0;color:#f7f2ec;">The Future Lives Beyond Earth</h2>
+        <p style="font-size:clamp(15px,1.5vw,17px);line-height:1.75;color:rgba(244,239,233,0.62);max-width:620px;margin:24px auto 0;">The greatest achievements began with a willingness to explore the unknown. Mars is more than a destination — it is a chance to redefine what humanity can become.</p>
+        <div style="margin-top:40px;">
+          <a href="#hero" style="display:inline-flex;align-items:center;gap:12px;padding:18px 36px;border-radius:999px;background:rgba(226,112,58,0.26);border:1px solid rgba(226,112,58,0.55);text-decoration:none;color:#ffe7da;font-size:14px;letter-spacing:0.12em;text-transform:uppercase;box-shadow:0 16px 50px rgba(226,112,58,0.22);" style-hover="background:rgba(226,112,58,0.4);transform:translateY(-2px);">Begin The Mission <span style="font-size:16px;">→</span></a>
+        </div>
+        <p style="font-size:12.5px;letter-spacing:0.2em;text-transform:uppercase;color:rgba(244,239,233,0.45);margin-top:26px;">The next giant leap starts today</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer data-screen-label="Footer" style="position:relative;z-index:1;padding:80px 40px 60px;border-top:1px solid rgba(255,255,255,0.07);">
+    <div style="max-width:1180px;margin:0 auto;display:grid;grid-template-columns:1.4fr 1fr;gap:48px;align-items:start;">
+      <div>
+        <div style="display:flex;align-items:center;gap:10px;">
+          <span style="width:13px;height:13px;border-radius:50%;background:radial-gradient(circle at 32% 30%, #f0936a, #b8421f);box-shadow:0 0 12px rgba(226,112,58,0.7);"></span>
+          <span style="font-family:'Space Grotesk',sans-serif;font-size:18px;font-weight:600;letter-spacing:0.16em;">MARS MISSION</span>
+        </div>
+        <p style="font-size:15px;line-height:1.7;color:rgba(244,239,233,0.55);max-width:420px;margin:20px 0 0;">Expanding the boundaries of human possibility through exploration, innovation, and interplanetary ambition.</p>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px 30px;">
+        <a href="#mission" style="text-decoration:none;font-size:14px;color:rgba(244,239,233,0.6);padding:5px 0;" style-hover="color:#fff;">Mission</a>
+        <a href="#why" style="text-decoration:none;font-size:14px;color:rgba(244,239,233,0.6);padding:5px 0;" style-hover="color:#fff;">Why Mars</a>
+        <a href="#facts" style="text-decoration:none;font-size:14px;color:rgba(244,239,233,0.6);padding:5px 0;" style-hover="color:#fff;">Facts</a>
+        <a href="#starship" style="text-decoration:none;font-size:14px;color:rgba(244,239,233,0.6);padding:5px 0;" style-hover="color:#fff;">Starship</a>
+        <a href="#journey" style="text-decoration:none;font-size:14px;color:rgba(244,239,233,0.6);padding:5px 0;" style-hover="color:#fff;">Journey</a>
+        <a href="#colony" style="text-decoration:none;font-size:14px;color:rgba(244,239,233,0.6);padding:5px 0;" style-hover="color:#fff;">Colony</a>
+        <a href="#timeline" style="text-decoration:none;font-size:14px;color:rgba(244,239,233,0.6);padding:5px 0;" style-hover="color:#fff;">Timeline</a>
+        <a href="#faq" style="text-decoration:none;font-size:14px;color:rgba(244,239,233,0.6);padding:5px 0;" style-hover="color:#fff;">FAQ</a>
+      </div>
+    </div>
+    <div style="max-width:1180px;margin:48px auto 0;padding-top:26px;border-top:1px solid rgba(255,255,255,0.06);font-size:12.5px;letter-spacing:0.06em;color:rgba(244,239,233,0.4);">© 2026 Mars Mission. All Rights Reserved.</div>
+  </footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  componentDidMount() {
+    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+    window.scrollTo(0, 0);
+    this.buildContent();
+    requestAnimationFrame(() => {
+      this.initStars();
+      this.initReveals();
+      this.initParallax();
+      this.initFaq();
+      this.initHeroSnap();
+      this.initLogoVisibility();
+      this.alignLogo();
+    });
+  }
+
+  componentWillUnmount() {
+    if (this._raf) cancelAnimationFrame(this._raf);
+    if (this._onResize) removeEventListener('resize', this._onResize);
+    if (this._onScroll) removeEventListener('scroll', this._onScroll);
+    if (this._onWheel) removeEventListener('wheel', this._onWheel);
+    if (this._onLogoResize) removeEventListener('resize', this._onLogoResize);
+  }
+
+  buildContent() {
+    const card = (num, title, desc) =>
+      `<div data-reveal style="padding:18px 24px;border-radius:20px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.09);backdrop-filter:blur(22px) saturate(140%);-webkit-backdrop-filter:blur(22px) saturate(140%);transition:border-color .4s ease, transform .4s ease;">
+        <div style="font-family:'Space Grotesk',sans-serif;font-size:12.5px;letter-spacing:0.2em;color:#e8754a;">${num}</div>
+        <h3 style="font-family:'Space Grotesk',sans-serif;font-weight:500;font-size:20px;margin:8px 0 0;color:#f7f2ec;">${title}</h3>
+        <p style="font-size:14px;line-height:1.55;color:rgba(244,239,233,0.56);margin:7px 0 0;">${desc}</p>
+      </div>`;
+
+    const facts = [
+      ['01','Gravity','38% of Earth\u2019s gravity, easing transportation and construction.'],
+      ['02','Atmosphere','Primarily carbon dioxide with extremely low atmospheric pressure.'],
+      ['03','Temperature','Average surface temperature of approximately \u221263\u00b0C.'],
+      ['04','Water Ice','Extensive ice deposits beneath the surface and at the poles.'],
+      ['05','Two Moons','Mars is orbited by Phobos and Deimos.'],
+      ['06','Sunlight','Receives roughly 43% of the sunlight available on Earth.'],
+    ];
+    const fg = document.getElementById('facts-grid');
+    if (fg) fg.innerHTML = facts.map(f => card(f[0], f[1], f[2])).join('');
+
+    const colony = [
+      ['01','Habitats','Pressurized living environments designed for safety and comfort.'],
+      ['02','Agriculture','Controlled growing systems producing food and oxygen.'],
+      ['03','Energy','Large-scale solar power generation and storage systems.'],
+      ['04','Research','Scientific facilities dedicated to exploration and innovation.'],
+      ['05','Transportation','Autonomous vehicles connecting critical locations.'],
+      ['06','Manufacturing','Local production using resources sourced from Mars.'],
+    ];
+    const cg = document.getElementById('colony-grid');
+    if (cg) cg.innerHTML = colony.map(c => card(c[0], c[1], c[2])).join('');
+
+    const journey = [
+      ['01','Earth','Mission preparation, crew training, and launch operations.'],
+      ['02','Orbit','Vehicle inspection, systems verification, and orbital refueling.'],
+      ['03','Deep Space','Months of interplanetary travel across millions of kilometers.'],
+      ['04','Mars Arrival','Atmospheric entry, descent, and precision landing.'],
+      ['05','Settlement','Deployment of habitats, energy, and operational infrastructure.'],
+    ];
+    const jg = document.getElementById('journey-grid');
+    if (jg) jg.innerHTML = journey.map((s, i) =>
+      `<div data-reveal data-delay="${i*70}" style="position:relative;padding:26px 22px;border-radius:20px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.09);backdrop-filter:blur(22px) saturate(140%);-webkit-backdrop-filter:blur(22px) saturate(140%);">
+        <div style="display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;border:1px solid rgba(226,112,58,0.45);color:#e8845a;font-family:'Space Grotesk',sans-serif;font-size:14px;letter-spacing:0.05em;">${s[0]}</div>
+        <h3 style="font-family:'Space Grotesk',sans-serif;font-weight:500;font-size:19px;margin:16px 0 0;color:#f7f2ec;">${s[1]}</h3>
+        <p style="font-size:13.5px;line-height:1.55;color:rgba(244,239,233,0.55);margin:9px 0 0;">${s[2]}</p>
+      </div>`).join('');
+
+    const timeline = [
+      ['2026','Advanced Starship Development'],
+      ['2028','Large-Scale Orbital Operations'],
+      ['2030','First Cargo Missions To Mars'],
+      ['2033','First Human Landing'],
+      ['2035+','Permanent Settlement Infrastructure'],
+      ['Future','A Self-Sustaining Martian City'],
+    ];
+    const tl = document.getElementById('timeline-list');
+    if (tl) {
+      tl.innerHTML =
+        `<div style="position:absolute;left:50%;top:6px;bottom:6px;width:1px;transform:translateX(-50%);background:linear-gradient(180deg,transparent,rgba(226,112,58,0.5),rgba(255,255,255,0.08),transparent);"></div>` +
+        timeline.map((t, i) =>
+        `<div data-reveal data-delay="${i*60}" style="position:relative;display:flex;align-items:center;justify-content:center;gap:20px;padding:18px 0;">
+          <div style="flex:1;text-align:right;font-family:'Space Grotesk',sans-serif;font-weight:500;font-size:clamp(26px,3vw,38px);color:#f7f2ec;letter-spacing:-0.01em;">${i % 2 === 0 ? t[0] : ''}<span style="display:block;font-family:'Archivo',sans-serif;font-weight:400;font-size:14px;letter-spacing:0.04em;color:rgba(244,239,233,0.58);margin-top:4px;">${i % 2 === 0 ? t[1] : ''}</span></div>
+          <div style="width:14px;height:14px;border-radius:50%;background:#e8754a;box-shadow:0 0 0 5px rgba(226,112,58,0.16), 0 0 16px rgba(226,112,58,0.6);flex:none;"></div>
+          <div style="flex:1;text-align:left;font-family:'Space Grotesk',sans-serif;font-weight:500;font-size:clamp(26px,3vw,38px);color:#f7f2ec;letter-spacing:-0.01em;">${i % 2 === 1 ? t[0] : ''}<span style="display:block;font-family:'Archivo',sans-serif;font-weight:400;font-size:14px;letter-spacing:0.04em;color:rgba(244,239,233,0.58);margin-top:4px;">${i % 2 === 1 ? t[1] : ''}</span></div>
+        </div>`).join('');
+    }
+
+    const faqs = [
+      ['Why Mars?','Mars offers the strongest combination of accessibility, resources, and long-term settlement potential.'],
+      ['How long does the journey take?','Current mission concepts estimate travel durations between six and nine months.'],
+      ['Is water available on Mars?','Yes. Significant deposits of water ice have been identified beneath the surface.'],
+      ['Can humans survive on Mars?','With advanced habitats, life-support systems, and local resource utilization, long-term habitation is considered achievable.'],
+      ['Why is Starship important?','Its large payload capacity and reusable architecture make sustained Mars missions economically feasible.'],
+    ];
+    const fl = document.getElementById('faq-list');
+    if (fl) fl.innerHTML = faqs.map((f, i) =>
+      `<div data-reveal data-delay="${i*50}" data-faq data-open="0" style="border-radius:18px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.09);backdrop-filter:blur(20px) saturate(140%);-webkit-backdrop-filter:blur(20px) saturate(140%);overflow:hidden;">
+        <button data-faq-q style="all:unset;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:18px;width:100%;box-sizing:border-box;padding:22px 26px;">
+          <span style="font-family:'Space Grotesk',sans-serif;font-weight:500;font-size:18px;color:#f7f2ec;">${f[0]}</span>
+          <span data-faq-i style="font-size:24px;font-weight:300;color:#e8845a;transition:transform .35s ease;line-height:1;">+</span>
+        </button>
+        <div data-faq-a style="max-height:0;opacity:0;overflow:hidden;transition:max-height .45s ease, opacity .45s ease;">
+          <p style="margin:0;padding:0 26px 24px;font-size:15px;line-height:1.65;color:rgba(244,239,233,0.6);max-width:650px;">${f[1]}</p>
+        </div>
+      </div>`).join('');
+  }
+
+  initStars() {
+    const canvas = document.getElementById('mars-stars');
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    let w, h, dpr, stars;
+    const make = () => {
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      w = canvas.width = innerWidth * dpr;
+      h = canvas.height = innerHeight * dpr;
+      canvas.style.width = innerWidth + 'px';
+      canvas.style.height = innerHeight + 'px';
+      const count = Math.round((innerWidth * innerHeight) / 5200);
+      stars = Array.from({ length: count }, () => ({
+        x: Math.random() * w,
+        y: Math.random() * h,
+        r: (Math.random() * 1.3 + 0.25) * dpr,
+        a: Math.random() * Math.PI * 2,
+        s: Math.random() * 0.018 + 0.004,
+        vy: (Math.random() * 0.05 + 0.012) * dpr,
+        warm: Math.random() > 0.7,
+      }));
+    };
+    make();
+    this._onResize = make;
+    addEventListener('resize', make);
+    const loop = () => {
+      ctx.clearRect(0, 0, w, h);
+      for (const st of stars) {
+        st.a += st.s;
+        const al = 0.35 + (Math.sin(st.a) * 0.5 + 0.5) * 0.6;
+        st.y += st.vy;
+        if (st.y > h) { st.y = 0; st.x = Math.random() * w; }
+        ctx.beginPath();
+        ctx.fillStyle = st.warm
+          ? 'rgba(255,196,150,' + al.toFixed(2) + ')'
+          : 'rgba(245,240,233,' + al.toFixed(2) + ')';
+        ctx.arc(st.x, st.y, st.r, 0, 6.3);
+        ctx.fill();
+      }
+      this._raf = requestAnimationFrame(loop);
+    };
+    loop();
+  }
+
+  initReveals() {
+    const els = Array.from(document.querySelectorAll('[data-reveal]'));
+    els.forEach((el) => {
+      el.style.opacity = '0';
+      el.style.transform = 'translateY(34px)';
+      el.style.transition = 'opacity .9s cubic-bezier(.2,.7,.2,1), transform .9s cubic-bezier(.2,.7,.2,1)';
+      el.style.willChange = 'opacity, transform';
+    });
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (e.isIntersecting) {
+          const el = e.target;
+          const d = parseInt(el.getAttribute('data-delay') || '0', 10);
+          setTimeout(() => {
+            el.style.opacity = '1';
+            el.style.transform = 'none';
+          }, d);
+          io.unobserve(el);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -7% 0px' });
+    els.forEach((el) => io.observe(el));
+  }
+
+  initParallax() {
+    const planet = document.getElementById('hero-planet-outer');
+    const svWrap = document.getElementById('starship-video-wrap');
+    const svVid = document.getElementById('starship-video');
+    this._onScroll = () => {
+      const y = window.scrollY || 0;
+      if (planet && y < innerHeight * 1.4) {
+        planet.style.transform = 'translateY(' + (y * 0.16) + 'px) rotate(' + (y * 0.022) + 'deg)';
+      }
+      if (svWrap && svVid) {
+        const rect = svWrap.getBoundingClientRect();
+        const vh = window.innerHeight;
+        if (rect.top < vh && rect.bottom > 0) {
+          const progress = 1 - (rect.top / vh);
+          const scale = 1.08 - (progress * 0.08);
+          svVid.style.transform = 'scale(' + Math.max(1, scale) + ')';
+        }
+      }
+    };
+    addEventListener('scroll', this._onScroll, { passive: true });
+  }
+
+  initFaq() {
+    document.querySelectorAll('[data-faq]').forEach((item) => {
+      const btn = item.querySelector('[data-faq-q]');
+      const ans = item.querySelector('[data-faq-a]');
+      const icon = item.querySelector('[data-faq-i]');
+      if (!btn || !ans) return;
+      btn.addEventListener('click', () => {
+        const open = item.getAttribute('data-open') === '1';
+        if (open) {
+          ans.style.maxHeight = '0px';
+          ans.style.opacity = '0';
+          item.setAttribute('data-open', '0');
+          item.style.borderColor = 'rgba(255,255,255,0.09)';
+          if (icon) icon.style.transform = 'rotate(0deg)';
+        } else {
+          ans.style.maxHeight = ans.scrollHeight + 'px';
+          ans.style.opacity = '1';
+          item.setAttribute('data-open', '1');
+          item.style.borderColor = 'rgba(226,112,58,0.4)';
+          if (icon) icon.style.transform = 'rotate(45deg)';
+        }
+      });
+    });
+  }
+
+  initHeroSnap() {
+    const hero = document.getElementById('hero');
+    const mission = document.getElementById('mission');
+    if (!hero || !mission) return;
+    let locked = false;
+    const onWheel = (e) => {
+      if (locked) { e.preventDefault(); return; }
+      const vh = window.innerHeight;
+      const y = window.scrollY || 0;
+      const missionTop = mission.offsetTop;
+      // In the hero, scrolling down -> jump once to the second section
+      if (e.deltaY > 0 && y < vh * 0.5) {
+        e.preventDefault();
+        locked = true;
+        mission.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        setTimeout(() => { locked = false; }, 900);
+        return;
+      }
+      // At the top of the second section, scrolling up -> jump once back to hero
+      if (e.deltaY < 0 && y <= missionTop + 4 && y > vh * 0.5) {
+        e.preventDefault();
+        locked = true;
+        hero.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        setTimeout(() => { locked = false; }, 900);
+        return;
+      }
+    };
+    addEventListener('wheel', onWheel, { passive: false });
+    this._onWheel = onWheel;
+  }
+
+  alignLogo() {
+    const header = document.querySelector('header');
+    const logoWrap = document.getElementById('site-logo');
+    if (!header || !logoWrap) return;
+    const link = logoWrap.querySelector('a');
+    if (!link) return;
+    const apply = () => {
+      const nav = header.getBoundingClientRect();
+      const navCenter = nav.top + nav.height / 2;
+      const h = link.getBoundingClientRect().height;
+      logoWrap.style.top = Math.round(navCenter - h / 2) + 'px';
+    };
+    apply();
+    this._onLogoResize = apply;
+    addEventListener('resize', apply);
+  }
+
+  initLogoVisibility() {
+    const hero = document.getElementById('hero');
+    const logo = document.getElementById('site-logo');
+    if (!hero || !logo) return;
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (e.isIntersecting) {
+          logo.style.opacity = '1';
+          logo.style.visibility = 'visible';
+        } else {
+          logo.style.opacity = '0';
+          logo.style.visibility = 'hidden';
+        }
+      });
+    }, { threshold: 0.35 });
+    io.observe(hero);
+  }
+
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>
